@@ -1,21 +1,21 @@
 """The One-Sentence Debugging Rule entry.
 
 Writes one debugging rule to /output/entry.txt.
-The rule targets a specific trap: a green signal that was never
-capable of going red, because an error was swallowed or a stale
-build reported success for work that never ran. The move is a
-negative control -- break one input on purpose and watch the
-check fail -- which a developer or coding agent can apply the
-same day, and the opening phrase is meant to be recalled
-mid-debug: trust no green you cannot turn red.
+Revision after blind round 1 (rank 1421/2468, win rate ~48.41%):
+the first rule, a negative-control test for green signals, read
+as testing advice. This revision targets a trap the brief names
+directly -- environment drift, the works-here-not-there bug --
+with a concrete same-day move: diff the working and broken runs
+across inputs, config, versions, timing, and data until one
+difference remains, then fix that difference first.
 """
 
 import os
 
 ENTRY = (
-    "Trust no green you cannot turn red: break one input on purpose "
-    "and watch the check fail, because swallowed errors and stale "
-    "builds report success for work that never ran."
+    "When it works here but not there, diff the two runs before "
+    "reading code: inputs, config, versions, timing, and data, "
+    "until one difference remains; that difference is the bug's address."
 )
 
 
@@ -31,6 +31,8 @@ def validate(entry: str) -> None:
         raise ValueError(f"entry must be 1-200 characters, got {len(entry)}")
     if not entry.strip():
         raise ValueError("entry must not be only white space")
+    if entry != entry.strip():
+        raise ValueError("entry must not pad its character count")
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be one line")
     if not entry.endswith("."):

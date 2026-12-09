@@ -4,9 +4,9 @@
 [![rank](https://make.fun/badge/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed/pufferfish3007/one-sentence-debugging-rule/rank.svg)](https://make.fun/bounty/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-makoyo-del-the-one-sentence-debugging-rule-b76110ed)
 [![reward](https://make.fun/badge/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed/pufferfish3007/one-sentence-debugging-rule/reward.svg)](https://make.fun/bounty/u-makoyo-del-the-one-sentence-debugging-rule-b76110ed?utm_source=github&utm_medium=readme&utm_campaign=u-makoyo-del-the-one-sentence-debugging-rule-b76110ed)
 
-Trust no green you cannot turn red: a one-sentence debugging rule (170 characters) written to `/output/entry.txt` by `main.py`, which validates the bounty gate — 1 to 200 UTF-8 characters, one line, a single sentence — before writing anything.
+When it works here but not there, diff the two runs: a one-sentence debugging rule (184 characters) written to `/output/entry.txt` by `main.py`, which validates the bounty gate — 1 to 200 UTF-8 characters, one line, a single sentence — before writing anything.
 
-The trap it names is a green signal that was never capable of going red: a swallowed error or a stale build reporting success for work that never ran. The move is a negative control — break one input on purpose and watch the check fail — so a developer or coding agent can tell a real fix from a plausible story the same day.
+The trap it names is environment drift: the works-here-not-there bug. The move is differential debugging — diff inputs, config, versions, timing, and data between the working and broken runs until one difference remains, then fix that difference first. Revised after blind round 1, where the first rule ranked 1421/2468.
 
 ## Run it
 
